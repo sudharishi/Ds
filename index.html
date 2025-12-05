@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SR Fashion Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+/* Global */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+}
+
+/* Header */
+header {
+  background: #000;
+  padding: 20px;
+  text-align: center;
+  color: gold;
+  font-size: 28px;
+  font-weight: bold;
+  border-bottom: 2px solid gold;
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-around;
+  background: #111;
+  padding: 12px;
+  border-bottom: 1px solid gold;
+}
+nav a {
+  color: gold;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+/* Sections */
+section {
+  display: none;
+  padding: 20px;
+}
+.active {
+  display: block;
+}
+
+/* Category Boxes */
+.category-box {
+  background: #111;
+  border: 1px solid gold;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.category-box img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid gold;
+}
+.category-box h3 {
+  margin-top: 10px;
+  color: gold;
+}
+
+/* Product Box */
+.product-box {
+  background: #111;
+  border: 1px solid gold;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.product-box img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid gold;
+}
+.buy-btn {
+  width: 100%;
+  padding: 10px;
+  background: gold;
+  color: black;
+  font-weight: bold;
+  border: none;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+
+/* Order Form */
+form {
+  background: #111;
+  padding: 20px;
+  border: 1px solid gold;
+  border-radius: 10px;
+}
+input, select {
+  width: 95%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid gold;
+}
+button {
+  background: gold;
+  color: black;
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+}
+
+</style>
+
+<script>
+// PAGE SWITCH
+function showPage(id) {
+  document.querySelectorAll("section").forEach(s => s.style.display = "none");
+  document.getElementById(id).style.display = "block";
+}
+
+// SET PRODUCT NAME
+function orderProduct(name) {
+  document.getElementById("product_name").value = name;
+  showPage("order");
+}
+</script>
+
+</head>
+<body>
+
+<header>SR Fashion Hub</header>
+
+<nav>
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('categories')">Categories</a>
+  <a onclick="showPage('order')">My Orders</a>
+</nav>
+
+<!-- HOME PAGE (FULL CATEGORIES) -->
+<section id="home" class="active">
+  <h2 style="color:gold">Shop By Categories</h2>
+
+  <div class="category-box" onclick="showPage('mens')">
+    <img src="mens.jpg">
+    <h3>Men's Wear</h3>
+  </div>
+
+  <div class="category-box" onclick="showPage('womens')">
+    <img src="womens.jpg">
+    <h3>Women's Wear</h3>
+  </div>
+
+  <div class="category-box" onclick="showPage('mobiles')">
+    <img src="mobile.jpg">
+    <h3>Mobiles</h3>
+  </div>
+
+  <div class="category-box" onclick="showPage('shoes')">
+    <img src="shoes.jpg">
+    <h3>Footwear</h3>
+  </div>
+
+  <div class="category-box" onclick="showPage('access')">
+    <img src="accessories.jpg">
+    <h3>Accessories</h3>
+  </div>
+
+</section>
+
+<!-- ALL CATEGORIES PAGE -->
+<section id="categories">
+  <h2 style="color:gold">All Categories</h2>
+
+  <div class="category-box" onclick="showPage('mens')">
+    <img src="mens.jpg">
+    <h3>Men's Wear</h3>
+  </div>
+
+  <div class="category-box" onclick="showPage('womens')">
+    <img src="womens.jpg">
+    <h3>Women's Wear</h3>
+  </div>
+
+  <div class="category-box" onclick="showPage('mobiles')">
+    <img src="mobile.jpg">
+    <h3>Mobiles</h3>
+  </div>
+
+  <div class="category-box" onclick="showPage('shoes')">
+    <img src="shoes.jpg">
+    <h3>Footwear</h3>
+  </div>
+
+  <div class="category-box" onclick="showPage('access')">
+    <img src="accessories.jpg">
+    <h3>Accessories</h3>
+  </div>
+</section>
+
+<!-- CATEGORY: MEN'S -->
+<section id="mens">
+  <h2 style="color:gold">Men's Wear</h2>
+
+  <div class="product-box">
+    <img src="men1.jpg">
+    <h3>Premium Men's Shirt</h3>
+    <button class="buy-btn" onclick="orderProduct('Men Shirt')">Order Now</button>
+  </div>
+
+</section>
+
+<!-- CATEGORY: WOMEN'S -->
+<section id="womens">
+  <h2 style="color:gold">Women's Wear</h2>
+
+  <div class="product-box">
+    <img src="women1.jpg">
+    <h3>Women's Dress</h3>
+    <button class="buy-btn" onclick="orderProduct('Women Dress')">Order Now</button>
+  </div>
+
+</section>
+
+<!-- CATEGORY: MOBILES -->
+<section id="mobiles">
+  <h2 style="color:gold">Mobiles</h2>
+
+  <div class="product-box">
+    <img src="mobile1.jpg">
+    <h3>Smartphone</h3>
+    <button class="buy-btn" onclick="orderProduct('Smartphone')">Order Now</button>
+  </div>
+
+</section>
+
+<!-- CATEGORY: SHOES -->
+<section id="shoes">
+  <h2 style="color:gold">Footwear</h2>
+
+  <div class="product-box">
+    <img src="shoe1.jpg">
+    <h3>Men's Shoes</h3>
+    <button class="buy-btn" onclick="orderProduct('Men Shoes')">Order Now</button>
+  </div>
+
+</section>
+
+<!-- CATEGORY: ACCESSORIES -->
+<section id="access">
+  <h2 style="color:gold">Accessories</h2>
+
+  <div class="product-box">
+    <img src="chain1.jpg">
+    <h3>Gold Chain</h3>
+    <button class="buy-btn" onclick="orderProduct('Gold Chain')">Order Now</button>
+  </div>
+
+</section>
+
+<!-- ORDER PAGE -->
+<section id="order">
+  <h2 style="color:gold">Place Your Order</h2>
+
+  <form action="https://formsubmit.co/srfashionhub99@gmail.com" method="POST">
+
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_subject" value="🛍 New Order Received">
+
+    <label>Name</label>
+    <input type="text" name="name" required>
+
+    <label>Phone Number</label>
+    <input type="text" name="phone" required>
+
+    <label>Address</label>
+    <input type="text" name="address" required>
+
+    <label>Pincode</label>
+    <input type="text" name="pincode" required>
+
+    <label>State</label>
+    <input type="text" name="state" required>
+
+    <label>District</label>
+    <input type="text" name="district" required>
+
+    <label>Product Name</label>
+    <input type="text" id="product_name" name="product" required>
+
+    <label>Payment Method</label>
+    <select name="payment">
+      <option value="COD">Cash On Delivery</option>
+      <option value="UPI">UPI - 9966016696@ybl</option>
+    </select>
+
+    <button type="submit">Submit Order</button>
+  </form>
+</section>
+
+</body>
+</html>
